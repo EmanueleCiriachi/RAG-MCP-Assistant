@@ -4,20 +4,20 @@ You scaffolded this while away. Here's exactly where to pick up, in order. Each
 phase ends with something you can commit and, ideally, write a short post about.
 
 ## Phase 0 — Environment (½ day)
-- [ ] Install `uv`, run `uv sync --extra dev`.
-- [ ] `cp .env.example .env` and add an API key.
-- [ ] `uv run pytest` — confirm it runs (tests will fail; that's the point).
-- [ ] `uv run ruff check .` — confirm linting works.
+- [X] Install `uv`, run `uv sync --extra dev`.
+- [X] `cp .env.example .env` and add an API key.
+- [X] `uv run pytest` — confirm it runs (tests will fail; that's the point).
+- [X] `uv run ruff check .` — confirm linting works.
 - Goal: get comfortable with uv, ruff, pytest. Coming from C#, the *tooling* is
   the new bit, not the language.
 
 ## Phase 1 — RAG v1 that answers one question (1–2 weeks)
 Implement, in this order, the functions raising `NotImplementedError`:
-- [ ] `ingest.chunk_text` — sliding window (sketch is in the comments).
-- [ ] `embed.embed_texts` — or let Chroma embed and skip this at first.
-- [ ] `store.index_chunks` and `store.query`.
-- [ ] `generate.generate_answer` — Anthropic call with the grounded system prompt.
-- [ ] Make `test_ingest.py` pass. Then index `./data` and ask a real question.
+- [X] `ingest.chunk_text` — sliding window (sketch is in the comments).
+- [X] `embed.embed_texts` — or let Chroma embed and skip this at first.
+- [X] `store.index_chunks` and `store.query`.
+- [X] `generate.generate_answer` — Anthropic call with the grounded system prompt.
+- [X] Make `test_ingest.py` pass. Then index `./data` and ask a real question.
 - **Ship it**: push to GitHub with the README. A `uv run` Gradio or curl demo is
   enough. First commit milestone reached.
 

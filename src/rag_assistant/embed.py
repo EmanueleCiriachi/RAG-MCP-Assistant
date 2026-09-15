@@ -6,8 +6,6 @@ great 'I understand the tradeoffs' talking point (cost, privacy, latency).
 
 from __future__ import annotations
 
-from .config import settings
-
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     """Return one embedding vector per input string.

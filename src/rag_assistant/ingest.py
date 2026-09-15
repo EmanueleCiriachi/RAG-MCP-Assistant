@@ -44,22 +44,17 @@ def chunk_text(text: str, source: str) -> list[Chunk]:
 
     Deliberately naive so you understand the mechanics. Once the eval harness
     exists (Phase 2), try smarter strategies and *measure* whether they help.
-
-    TODO(phase1): implement the sliding window using
-        settings.chunk_size and settings.chunk_overlap.
     """
     size = settings.chunk_size
     overlap = settings.chunk_overlap
     chunks: list[Chunk] = []
 
-    # --- IMPLEMENT ME ---
-    # start = 0
-    # while start < len(text):
-    #     window = text[start : start + size].strip()
-    #     if window:
-    #         chunks.append(Chunk(text=window, source=source))
-    #     start += size - overlap
-    raise NotImplementedError("Phase 1: implement chunk_text (see the commented sketch).")
+    start = 0
+    while start < len(text):
+        window = text[start : start + size].strip()
+        if window:
+            chunks.append(Chunk(text=window, source=source))
+        start += size - overlap
 
     return chunks
 

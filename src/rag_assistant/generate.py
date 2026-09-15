@@ -7,6 +7,8 @@ the exact 'hallucination mitigation' point from your interview prep, made concre
 
 from __future__ import annotations
 
+import anthropic
+
 from .config import settings
 
 SYSTEM_PROMPT = (
@@ -18,19 +20,18 @@ SYSTEM_PROMPT = (
 
 def build_prompt(question: str, contexts: list[dict]) -> str:
     """Assemble the retrieved context and question into a single user message."""
-    context_block = "\n\n".join(
-        f"[source: {c.get('source', '?')}]\n{c['text']}" for c in contexts
-    )
+    context_block = "\n\n".join(f"[source: {c.get('source', '?')}]\n{c['text']}" for c in contexts)
     return f"Context:\n{context_block}\n\nQuestion: {question}"
 
 
 def generate_answer(question: str, contexts: list[dict]) -> str:
-    """Call the chat model with the grounded prompt and return its answer.
+    """Call the chat model with the grounded prompt and return its answer."""
 
-    TODO(phase1): create an Anthropic client and call messages.create(
-        model=settings.chat_model, system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": build_prompt(question, contexts)}],
+    client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+    response = client.messages.create(
+        model=settings.chat_model,
         max_tokens=1024,
-    ), then return the text of the first content block.
-    """
-    raise NotImplementedError("Phase 1: implement generate_answer.")
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": build_prompt(question, contexts)}],
+    )
+    return response.content[0].text

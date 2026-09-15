@@ -12,28 +12,31 @@ from .config import settings
 from .ingest import Chunk
 
 
-def get_collection() -> "chromadb.Collection":
+def get_collection() -> chromadb.Collection:
     """Return (creating if needed) the persistent Chroma collection."""
     client = chromadb.PersistentClient(path=settings.chroma_dir)
     return client.get_or_create_collection(name=settings.collection_name)
 
 
 def index_chunks(chunks: list[Chunk]) -> int:
-    """Add chunks to the collection. Returns the number indexed.
-
-    TODO(phase1): give each chunk a stable id (e.g. f"{source}:{i}"), then call
-    collection.add(ids=..., documents=[c.text ...], metadatas=[{"source": c.source} ...]).
-
-    Letting Chroma compute embeddings is fine for v1. To use YOUR embeddings
-    (embed.py), pass embeddings=... instead — do that once to prove you can.
-    """
-    raise NotImplementedError("Phase 1: implement index_chunks.")
+    collection = get_collection()
+    ids = [f"{c.source}:{i}" for i, c in enumerate(chunks)]
+    collection.add(
+        ids=ids,
+        documents=[c.text for c in chunks],
+        metadatas=[{"source": c.source} for c in chunks],
+    )
+    return len(chunks)
 
 
 def query(text: str, top_k: int | None = None) -> list[dict]:
-    """Return the top_k most similar chunks to `text`.
+    k = top_k or settings.top_k
+    collection = get_collection()
+    result = collection.query(query_texts=[text], n_results=k)
 
-    TODO(phase1): call collection.query(query_texts=[text], n_results=k) and
-    reshape into a list of {"text", "source", "score"} dicts.
-    """
-    raise NotImplementedError("Phase 1: implement query.")
+    return [
+        {"text": doc, "source": meta["source"], "score": dist}
+        for doc, meta, dist in zip(
+            result["documents"][0], result["metadatas"][0], result["distances"][0], strict=True
+        )
+    ]
