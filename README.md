@@ -105,6 +105,10 @@ tests/           # pytest; some tests fail until implemented
 docs/            # notes: MCP setup, write-up prompts
 ```
 
+## How to ask questions
+
+(Invoke-RestMethod -Uri "http://127.0.0.1:8000/ask" -Method Post -ContentType "application/json" -Body '{"question": "What is this guide about?"}').answer
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
